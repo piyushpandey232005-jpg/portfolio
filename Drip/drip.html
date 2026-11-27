@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIP | Wear Your Attitude</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="drip.css">
+</head>
+<body>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Cart Sidebar Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar glass-panel" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- JS will insert cart items here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="button btn-primary" style="width: 100%;" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Floating Glass Navbar -->
+    <nav class="glass-nav">
+        <h2>DRIP<span>.</span></h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="../index.html">Back to Portfolio</a></li>
+        </ul>
+        <!-- Cart Icon -->
+        <div class="cart-icon" onclick="toggleCart()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span id="cartCount">0</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <p class="subtitle">NEW COLLECTION 2026</p>
+            <h1>Wear Your<br><span>Attitude.</span></h1>
+            <p class="desc">Premium streetwear for the bold and the fearless. Discover the freshest drops and elevate your daily drip.</p>
+            <a href="#shop" class="button btn-primary">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="shop">
+        <div class="heading">
+            <h2>Trending <span>Now</span></h2>
+            <p>Grab the freshest looks before they sell out.</p>
+        </div>
+        <!-- Empty container, JS will populate this -->
+        <div class="products" id="productGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-quote">"Wear Your Attitude. — DRIP."</p>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DRIP. Designed by Piyush Pandey.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Link the JS file -->
+    <script src="drip.js"></script>
+</body>
+</html>
