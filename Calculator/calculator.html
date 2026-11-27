@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Calculator | Piyush Pandey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', Arial, sans-serif; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: #030708;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 85, 255, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+            color: #8a9ea3;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-top: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 { font-family: 'Montserrat', sans-serif; font-weight: 800; color: #fff; }
+        span { color: #00F0FF; }
+
+        .cursor-glow {
+            position: fixed; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.06) 0%, transparent 60%);
+            border-radius: 50%; pointer-events: none;
+            z-index: 0; will-change: transform;
+        }
+
+        /* NAVBAR */
+        .glass-nav {
+            position: fixed; top: 20px; left: 50%;
+            transform: translateX(-50%) translateZ(0); width: 90%; max-width: 1200px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 40px; border-radius: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px) saturate(130%);
+            -webkit-backdrop-filter: blur(15px) saturate(130%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .glass-nav h2 { font-size: 20px; letter-spacing: 0.5px; }
+        .glass-nav ul { display: flex; list-style: none; gap: 30px; }
+        .glass-nav ul li a { text-decoration: none; color: #8a9ea3; font-size: 14px; font-weight: 500; transition: color 0.3s ease; }
+        .glass-nav ul li a:hover { color: #00F0FF; }
+
+        /* MAIN LAYOUT */
+        .main-container {
+            display: flex;
+            gap: 30px;
+            width: 90%;
+            max-width: 900px;
+            justify-content: center;
+            align-items: flex-start;
+            z-index: 1;
+            margin-bottom: 50px;
+        }
+
+        /* CALCULATOR BOX */
+        .calc-box {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px) saturate(130%);
+            -webkit-backdrop-filter: blur(12px) saturate(130%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            padding: 25px; border-radius: 24px;
+            flex: 1; max-width: 400px;
+        }
+
+        .mode-toggle {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .mode-btn {
+            background: transparent; border: none; color: #8a9ea3;
+            font-size: 12px; font-weight: 600; cursor: pointer;
+            padding: 5px 10px; border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .mode-btn.active { color: #00F0FF; background: rgba(0, 240, 255, 0.1); }
+
+        .calc-display {
+            width: 100%; height: 70px;
+            background-color: transparent; color: #00F0FF;
+            font-size: 32px; text-align: right; padding: 10px;
+            border: none; border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px; font-weight: 600; outline: none;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            transition: all 0.4s ease;
+        }
+
+        /* Scientific Mode Extra Buttons */
+        .scientific-only { display: none; }
+        .calc-box.scientific .scientific-only { display: block; }
+
+        .calc-buttons button {
+            padding: 18px 10px; font-size: 18px; font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px; cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.03);
+            color: #fff; transition: all 0.2s ease;
+            position: relative; overflow: hidden;
+        }
+
+        .calc-buttons button:active { transform: scale(0.95); }
+
+        .calc-buttons button:hover {
+            background-color: rgba(0, 240, 255, 0.1);
+            border-color: #00F0FF; color: #00F0FF;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .calc-buttons .operator { color: #00F0FF; }
+        
+        .calc-buttons .equal {
+            background: #00F0FF; color: #030708;
+            border: none; font-weight: 700;
+        }
+        
+        .calc-buttons .equal:hover {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.8);
+            background: #fff; color: #030708;
+        }
+
+        .calc-buttons .clear-btn { color: #ff4d4d; border-color: rgba(255, 77, 77, 0.3); }
+        .calc-buttons .clear-btn:hover { background: rgba(255, 77, 77, 0.1); border-color: #ff4d4d; color: #ff4d4d; box-shadow: 0 0 15px rgba(255, 77, 77, 0.3); }
+
+        /* HISTORY PANEL */
+        .history-box {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px) saturate(130%);
+            -webkit-backdrop-filter: blur(12px) saturate(130%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px; padding: 25px;
+            flex: 1; max-width: 300px;
+            display: flex; flex-direction: column;
+            height: 520px; /* Match calculator height */
+        }
+
+        .history-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px; padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .history-header h3 { font-size: 16px; color: #fff; }
+        
+        .clear-history {
+            background: transparent; border: none;
+            color: #ff4d4d; font-size: 12px;
+            cursor: pointer; font-weight: 600;
+        }
+
+        .history-list {
+            flex: 1; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+
+        .history-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px; border-radius: 8px;
+            font-size: 13px; text-align: right;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .history-item .equation { color: #8a9ea3; font-size: 11px; margin-bottom: 4px; }
+        .history-item .result { color: #00F0FF; font-weight: 600; }
+
+        .empty-history { color: #5c7277; font-size: 13px; text-align: center; margin-top: 20px; }
+
+        /* Scrollbar styling */
+        .history-list::-webkit-scrollbar { width: 4px; }
+        .history-list::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.3); border-radius: 10px; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .main-container { flex-direction: column; align-items: center; }
+            .history-box { width: 100%; max-width: 400px; height: 250px; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding-top: 140px; }
+            .cursor-glow { display: none; }
+            .glass-nav { flex-direction: column; padding: 15px; border-radius: 20px; gap: 15px; }
+            .glass-nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .calc-buttons button { padding: 15px 5px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <nav class="glass-nav">
+        <h2>Calculator<span>.</span></h2>
+        <ul>
+            <li><a href="../index.html">Back to Portfolio</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+        <!-- CALCULATOR SECTION -->
+        <div class="calc-box" id="calcBox">
+            <div class="mode-toggle">
+                <button class="mode-btn active" onclick="setMode('standard')" id="btnStandard">Standard</button>
+                <button class="mode-btn" onclick="setMode('scientific')" id="btnScientific">Scientific</button>
+            </div>
+
+            <input type="text" class="calc-display" id="display" disabled placeholder="0">
+            
+            <div class="calc-buttons">
+                <!-- Scientific Row (Hidden by default) -->
+                <button class="scientific-only" onclick="appendValue('sin(')">sin</button>
+                <button class="scientific-only" onclick="appendValue('cos(')">cos</button>
+                <button class="scientific-only" onclick="appendValue('tan(')">tan</button>
+                <button class="scientific-only" onclick="appendValue('sqrt(')">√</button>
+
+                <!-- Standard + Scientific Shared -->
+                <button onclick="clearDisplay()" class="clear-btn">C</button>
+                <button onclick="deleteLast()" class="clear-btn">DEL</button>
+                <button class="operator" onclick="appendValue('%')">%</button>
+                <button class="operator" onclick="appendValue('/')">/</button>
+
+                <button onclick="appendValue('7')">7</button>
+                <button onclick="appendValue('8')">8</button>
+                <button onclick="appendValue('9')">9</button>
+                <button class="operator" onclick="appendValue('*')">*</button>
+
+                <button onclick="appendValue('4')">4</button>
+                <button onclick="appendValue('5')">5</button>
+                <button onclick="appendValue('6')">6</button>
+                <button class="operator" onclick="appendValue('-')">-</button>
+
+                <button onclick="appendValue('1')">1</button>
+                <button onclick="appendValue('2')">2</button>
+                <button onclick="appendValue('3')">3</button>
+                <button class="operator" onclick="appendValue('+')">+</button>
+
+                <button onclick="appendValue('0')" style="grid-column: span 2;">0</button>
+                <button onclick="appendValue('.')">.</button>
+                <button class="equal" onclick="calculate()">=</button>
+            </div>
+        </div>
+
+        <!-- HISTORY SECTION -->
+        <div class="history-box">
+            <div class="history-header">
+                <h3>History</h3>
+                <button class="clear-history" onclick="clearHistory()">Clear</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="empty-history">No calculations yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CURSOR GLOW
+        const glow = document.getElementById('cursorGlow');
+        if(window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                glow.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+            });
+        }
+
+        // CALCULATOR LOGIC
+        let display = document.getElementById('display');
+        let calcBox = document.getElementById('calcBox');
+        let historyList = document.getElementById('historyList');
+        let history = [];
+
+        function setMode(mode) {
+            if(mode === 'scientific') {
+                calcBox.classList.add('scientific');
+                document.getElementById('btnScientific').classList.add('active');
+                document.getElementById('btnStandard').classList.remove('active');
+            } else {
+                calcBox.classList.remove('scientific');
+                document.getElementById('btnStandard').classList.add('active');
+                document.getElementById('btnScientific').classList.remove('active');
+            }
+        }
+
+        function appendValue(value) {
+            if (display.value === 'Error') display.value = '';
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculate() {
+            if(display.value === '') return;
+            
+            try {
+                let expression = display.value;
+                
+                // Custom Math functions parse karna
+                expression = expression.replace(/sin\(/g, 'Math.sin(')
+                                       .replace(/cos\(/g, 'Math.cos(')
+                                       .replace(/tan\(/g, 'Math.tan(')
+                                       .replace(/sqrt\(/g, 'Math.sqrt(')
+                                       .replace(/π/g, 'Math.PI')
+                                       .replace(/log\(/g, 'Math.log10(')
+                                       .replace(/exp\(/g, 'Math.exp(')
+                                       .replace(/\^/g, '**'); // Power
+                                       
+                // Eval ka use karke result nikalna
+                let result = eval(expression);
+                
+                // Decimal points ko limit karna (agar zyada ho)
+                result = Math.round(result * 100000000) / 100000000;
+
+                // History mein save karna
+                addToHistory(display.value, result);
+                
+                display.value = result;
+            } catch (error) {
+                display.value = 'Error';
+                setTimeout(() => {
+                    if (display.value === 'Error') display.value = '';
+                }, 1500);
+            }
+        }
+
+        // HISTORY LOGIC
+        function addToHistory(equation, result) {
+            if(historyList.querySelector('.empty-history')) {
+                historyList.innerHTML = '';
+            }
+
+            let item = document.createElement('div');
+            item.className = 'history-item';
+            item.innerHTML = `
+                <div class="equation">${equation} =</div>
+                <div class="result">${result}</div>
+            `;
+            
+            // Click karne par history result wapas display par aaye
+            item.style.cursor = 'pointer';
+            item.onclick = () => { display.value = result; };
+
+            historyList.prepend(item);
+        }
+
+        function clearHistory() {
+            historyList.innerHTML = '<p class="empty-history">No calculations yet.</p>';
+        }
+
+        // KEYBOARD SUPPORT (For Laptop)
+        document.addEventListener('keydown', (e) => {
+            const key = e.key;
+            
+            if (/[0-9+\-*/.%()]/.test(key)) {
+                appendValue(key);
+            } else if (key === 'Enter' || key === '=') {
+                e.preventDefault();
+                calculate();
+            } else if (key === 'Backspace') {
+                deleteLast();
+            } else if (key === 'Escape') {
+                clearDisplay();
+            }
+        });
+    </script>
+</body>
+</html>
