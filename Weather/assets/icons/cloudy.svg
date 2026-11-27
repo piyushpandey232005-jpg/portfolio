@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="cBack" x1="48" y1="30" x2="108" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="cFront" x1="24" y1="48" x2="96" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#DCE5F0"/>
+      <stop offset="100%" stop-color="#AEBDD0"/>
+    </linearGradient>
+  </defs>
+  <path d="M52 78H98C106.8 78 114 70.8 114 62C114 53.7 107.6 46.9 99.4 46.2C96.5 34.8 86.2 26.5 74 26.5C59.5 26.5 47.8 38.2 47.8 52.7C47.8 53.3 47.8 53.9 47.9 54.4C42.4 56.4 38.5 61.6 38.5 67.7C38.5 73.4 43.1 78 48.8 78H52Z" fill="url(#cBack)" opacity="0.88"/>
+  <path d="M32 98H86C97 98 106 89.2 106 78.2C106 67.8 98 59.3 87.8 58.4C84.2 44.3 71.4 34 56.2 34C38.2 34 23.6 48.6 23.6 66.6C23.6 67.3 23.7 68 23.7 68.7C16.9 71.1 12 77.6 12 85.2C12 92.3 17.8 98 24.9 98H32Z" fill="url(#cFront)"/>
+  <ellipse cx="48" cy="56" rx="16" ry="9" fill="#FFFFFF" opacity="0.45"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="logoSun" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFF5C0"/>
+      <stop offset="50%" stop-color="#FFB800"/>
+      <stop offset="100%" stop-color="#FF7700"/>
+    </radialGradient>
+    <linearGradient id="logoCloud" x1="24" y1="54" x2="94" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#E5EDF7"/>
+      <stop offset="100%" stop-color="#B9C9DC"/>
+    </linearGradient>
+    <radialGradient id="logoGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFB800" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFB800" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="78" cy="46" r="42" fill="url(#logoGlow)"/>
+  <circle cx="78" cy="46" r="24" fill="url(#logoSun)"/>
+  <path d="M35 98H89C100 98 109 89.2 109 78.2C109 67.8 101 59.3 90.8 58.4C87.2 44.3 74.4 34 59.2 34C41.2 34 26.6 48.6 26.6 66.6C26.6 67.3 26.7 68 26.7 68.7C19.9 71.1 15 77.6 15 85.2C15 92.3 20.8 98 27.9 98H35Z" fill="url(#logoCloud)"/>
+  <ellipse cx="51" cy="57" rx="18" ry="10" fill="#FFFFFF" opacity="0.5"/>
+</svg>

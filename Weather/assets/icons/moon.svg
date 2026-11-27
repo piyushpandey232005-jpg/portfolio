@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="moonBody" x1="30" y1="22" x2="96" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <radialGradient id="moonAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="54" fill="url(#moonAura)"/>
+  <path d="M84.5 85.5C65.7 85.5 50.5 70.3 50.5 51.5C50.5 40.3 55.9 30.3 64.3 24.1C43.8 25.1 27.5 42.1 27.5 62.9C27.5 84.4 44.9 101.8 66.4 101.8C81.8 101.8 95.1 92.8 101.4 79.8C96.3 83.4 90.6 85.5 84.5 85.5Z" fill="url(#moonBody)"/>
+  <circle cx="92" cy="34" r="2.5" fill="#E2E8F0" opacity="0.9"/>
+  <circle cx="102" cy="48" r="1.8" fill="#BFDBFE" opacity="0.8"/>
+  <circle cx="80" cy="24" r="1.5" fill="#FFFFFF" opacity="0.75"/>
+</svg>

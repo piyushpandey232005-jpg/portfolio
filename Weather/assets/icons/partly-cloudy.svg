@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="pcSun" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="50%" stop-color="#FFB800"/>
+      <stop offset="100%" stop-color="#FF7A00"/>
+    </radialGradient>
+    <linearGradient id="pcCloud" x1="28" y1="54" x2="96" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#B8C7D9"/>
+    </linearGradient>
+    <radialGradient id="pcAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFB800" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FFB800" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="76" cy="46" r="40" fill="url(#pcAura)"/>
+  <circle cx="76" cy="46" r="24" fill="url(#pcSun)"/>
+  <path d="M36 98H90C101 98 110 89.2 110 78.2C110 67.8 102 59.3 91.8 58.4C88.2 44.3 75.4 34 60.2 34C42.2 34 27.6 48.6 27.6 66.6C27.6 67.3 27.7 68 27.7 68.7C20.9 71.1 16 77.6 16 85.2C16 92.3 21.8 98 28.9 98H36Z" fill="url(#pcCloud)"/>
+  <ellipse cx="52" cy="58" rx="18" ry="11" fill="#FFFFFF" opacity="0.45"/>
+</svg>

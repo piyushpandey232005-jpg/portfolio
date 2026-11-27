@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="sunGlow" cx="45%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="45%" stop-color="#FFB800"/>
+      <stop offset="100%" stop-color="#FF7A00"/>
+    </radialGradient>
+    <radialGradient id="sunAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFB800" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FF7A00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="56" fill="url(#sunAura)"/>
+  <g stroke="#FFD15C" stroke-width="4.5" stroke-linecap="round" opacity="0.9">
+    <line x1="64" y1="12" x2="64" y2="23"/>
+    <line x1="64" y1="105" x2="64" y2="116"/>
+    <line x1="12" y1="64" x2="23" y2="64"/>
+    <line x1="105" y1="64" x2="116" y2="64"/>
+    <line x1="27.2" y1="27.2" x2="35" y2="35"/>
+    <line x1="93" y1="93" x2="100.8" y2="100.8"/>
+    <line x1="100.8" y1="27.2" x2="93" y2="35"/>
+    <line x1="35" y1="93" x2="27.2" y2="100.8"/>
+  </g>
+  <circle cx="64" cy="64" r="30" fill="url(#sunGlow)"/>
+  <circle cx="55" cy="53" r="10" fill="#FFFFFF" opacity="0.28"/>
+</svg>
