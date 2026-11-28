@@ -6,15 +6,11 @@
   <meta name="description" content="SkyWise Weather — Premium Apple-inspired Liquid Glass Weather Dashboard with live forecasts, interactive radar maps, and customizable themes.">
   <title>SkyWise Weather</title>
 
-  <!-- Typography: Inter & Poppins only -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- External Stylesheet -->
   <link rel="stylesheet" href="style.css">
-
-  <!-- External JavaScript -->
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -122,7 +118,7 @@
 
     <!-- Main Weather Dashboard Container -->
     <main class="main-panel glass-panel">
-      <!-- Top Bar: Mobile Menu, Search, Location, Refresh, Unit Toggle -->
+      <!-- Top Bar -->
       <header class="topbar">
         <div class="topbar-left">
           <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
@@ -140,21 +136,13 @@
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
             </span>
-            <input
-              type="search"
-              id="city-search-input"
-              class="search-input"
-              placeholder="Search for a city..."
-              aria-label="Search for a city"
-            >
+            <input type="search" id="city-search-input" class="search-input" placeholder="Search for a city..." aria-label="Search for a city">
             <button type="submit" class="search-submit-btn" id="search-submit-btn" aria-label="Search city" title="Search">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
               </svg>
             </button>
-
-            <!-- Search Suggestions Popover -->
             <div class="search-suggestions glass-popover hidden" id="search-suggestions" role="listbox" aria-label="City suggestions"></div>
           </form>
         </div>
@@ -217,7 +205,6 @@
                   </svg>
                 </button>
 
-                <!-- Saved & Recent Cities Popover -->
                 <div class="saved-cities-popover glass-popover hidden" id="saved-cities-popover">
                   <div class="popover-header">
                     <span>Saved &amp; Recent Cities</span>
@@ -477,12 +464,12 @@
         </div>
       </section>
 
-      <!-- ==================== SETTINGS SECTION ==================== -->
+      <!-- ==================== SETTINGS SECTION (API Removed) ==================== -->
       <section class="dashboard-section" id="section-settings" aria-label="Application Settings">
         <div class="section-header-bar">
           <div>
             <h1 class="section-title">Settings</h1>
-            <p class="section-subtitle">Customize themes, units, refresh schedule, and weather API source</p>
+            <p class="section-subtitle">Customize themes, units, and refresh schedule</p>
           </div>
           <button type="button" class="pill-action-btn danger-btn" id="reset-settings-btn">Reset Defaults</button>
         </div>
@@ -546,50 +533,6 @@
                 <option value="1800000">Every 30 minutes</option>
               </select>
             </div>
-          </div>
-
-          <!-- API Configuration -->
-          <div class="glass-card settings-card settings-card-wide">
-            <div class="settings-card-header">
-              <div>
-                <h2>Weather API Configuration</h2>
-                <p class="settings-desc">Use Open-Meteo immediately with zero setup, or connect your own OpenWeatherMap API key.</p>
-              </div>
-              <span class="api-badge" id="settings-api-badge">Open-Meteo Active</span>
-            </div>
-
-            <div class="setting-row">
-              <label for="setting-api-provider">Weather Data Provider</label>
-              <select id="setting-api-provider" class="glass-select">
-                <option value="open-meteo">Open-Meteo (Free · No Key Required)</option>
-                <option value="openweathermap">OpenWeatherMap (Custom API Key)</option>
-              </select>
-            </div>
-
-            <form class="api-key-form" id="api-key-form">
-              <label for="api-key-input" class="sr-only">OpenWeatherMap API Key</label>
-              <div class="api-input-group">
-                <input
-                  type="password"
-                  id="api-key-input"
-                  class="glass-input"
-                  placeholder="Enter OpenWeatherMap API key..."
-                  autocomplete="off"
-                >
-                <button type="button" class="icon-btn" id="toggle-api-key-vis" aria-label="Show or hide API key" title="Show/Hide key">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                  </svg>
-                </button>
-              </div>
-              <div class="api-form-actions">
-                <button type="submit" class="pill-action-btn primary-btn" id="save-api-key-btn">Save &amp; Apply</button>
-                <button type="button" class="pill-action-btn" id="test-api-key-btn">Test Connection</button>
-                <button type="button" class="pill-action-btn danger-btn" id="clear-api-key-btn">Clear Key</button>
-              </div>
-            </form>
-            <p class="api-feedback-msg" id="api-feedback-msg" aria-live="polite"></p>
           </div>
 
           <!-- Saved Locations -->
@@ -657,6 +600,11 @@
               <p>Weather &amp; geocoding powered by <strong>Open-Meteo</strong> &amp; <strong>OpenWeatherMap</strong>. Map tiles by <strong>OpenStreetMap</strong> &amp; <strong>RainViewer</strong>.</p>
             </div>
           </div>
+        </div>
+        
+        <!-- Created by Piyush Footer -->
+        <div style="text-align: center; margin-top: 30px; font-size: 14px; color: var(--text-secondary); opacity: 0.8;">
+          Designed &amp; Built by <strong style="color: var(--accent-blue-bright);">Piyush Pandey</strong>
         </div>
       </section>
     </main>
