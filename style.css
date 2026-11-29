@@ -300,6 +300,14 @@ nav ul li a:hover {
     margin: 0 auto;
 }
 
+/* Projects: centered flex so any number of cards (3, 4, 5...) stays balanced */
+.projects {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.projects .project { flex: 1 1 300px; max-width: 350px; }
+
 .skill, .project { padding: 35px 25px; }
 .project { text-align: left; }
 .skill { text-align: center; }
