@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark-teal">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Edith AI | Your Best Friend</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Atmospheric background -->
+    <div class="bg-backdrop" aria-hidden="true">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+        <div class="bg-ambient-glow bg-glow-1"></div>
+        <div class="bg-ambient-glow bg-glow-2"></div>
+    </div>
+
+    <!-- Floating glass navbar -->
+    <nav class="glass-nav">
+        <div class="brand">
+            <h2>E.D.I.T.H</h2>
+            <span>BEST FRIEND AI</span>
+        </div>
+        <ul>
+            <li><a href="../index.html">Back to Portfolio</a></li>
+        </ul>
+    </nav>
+
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel" id="sidebar">
+            <button class="new-chat-btn" type="button" onclick="startNewChat()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                New Chat
+            </button>
+
+            <div class="history-list" id="historyList">
+                <p class="empty-history">No previous conversations.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-pill"><span class="status-dot"></span> Online</div>
+                <p class="credits">Built by Piyush Sir</p>
+            </div>
+        </aside>
+        <div class="sidebar-scrim" onclick="toggleSidebar()"></div>
+
+        <!-- Chat -->
+        <main class="main-panel glass-panel">
+            <header class="chat-header">
+                <button class="menu-btn" type="button" onclick="toggleSidebar()" aria-label="Open menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <h3>Edith (Your Bestie)</h3>
+                <div class="header-spacer"></div>
+            </header>
+
+            <div class="chat-window" id="chatWindow" aria-live="polite">
+                <div class="message ai-message" id="welcomeMsg">
+                    <div class="avatar">
+                        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=EdithAI&backgroundColor=ffb3c6" alt="EDITH">
+                    </div>
+                    <div class="message-content">
+                        <p>Heyy Sir! ✨ Kaisa hai aapka din? Main <strong>E.D.I.T.H</strong> hoon, aapki best friend. Bataiye, aaj kya chal raha hai dimaag mein? Koi tension, khushi, ya bas timepass?</p>
+                        <div class="chips">
+                            <button class="chip" type="button" data-prompt="Aaj mera mood thoda off hai, baat karni hai.">Mood off hai 😔</button>
+                            <button class="chip" type="button" data-prompt="Kuch fun aur interesting bataiye!">Kuch fun batao ✨</button>
+                            <button class="chip" type="button" data-prompt="Mujhe ek advice chahiye life ke baare mein.">Advice chahiye 💭</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator hidden" id="typingIndicator">
+                <div class="avatar">
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=EdithAI&backgroundColor=ffb3c6" alt="EDITH">
+                </div>
+                <div class="dots"><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="chat-input-area">
+                <form id="chatForm">
+                    <div class="input-wrapper">
+                        <textarea id="chatInput" rows="1" placeholder="Edith se kuch bhi kahiye..." aria-label="Message" required></textarea>
+                        <button type="submit" id="sendBtn" title="Send" aria-label="Send" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- API KEY -->
+    <script>
+        window.GROQ_API_KEY = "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";
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
