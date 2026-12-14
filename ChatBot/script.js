@@ -35,10 +35,9 @@ ABOUT YOUR CREATOR
 FORMAT
 - Use simple markdown only when helpful (**bold**, lists, code blocks). No long essays.`;
 
-
 // ---------- Storage (multiple chats) ----------
 const STORE_KEY = 'edith_chats_v1';
-let chats = [];        // [{ id, title, updated, messages: [{role, content}] }]
+let chats = [];
 let currentId = null;
 
 function loadStore() {
@@ -177,7 +176,6 @@ function deleteChat(id) {
 }
 
 function startNewChat() {
-    // Old chats are kept. Reuse the current one only if it is still empty.
     const cur = currentChat();
     if (!cur || cur.messages.length > 0) createChat();
     saveStore();
@@ -187,9 +185,8 @@ function startNewChat() {
     chatInput.focus();
 }
 
-// ---------- API ----------
+// ---------- API (now via secure backend proxy) ----------
 async function sendMessageToGroq(chat, message) {
-    const apiKey = window.GROQ_API_KEY;
     const isActive = () => chat.id === currentId;
 
     chat.messages.push({ role: "user", content: message });
@@ -201,30 +198,27 @@ async function sendMessageToGroq(chat, message) {
     renderHistory();
 
     const fail = (text) => {
-        chat.messages.pop();   // remove the unanswered user message from the context
+        chat.messages.pop();
         saveStore();
         if (isActive()) { toggleTyping(false); addMessage(text, 'ai'); }
     };
 
-    if (!apiKey || apiKey.startsWith("PASTE_")) {
-        return fail("⚠️ **Oops Sir,** API key set nahi hai. `index.html` mein apni key daaliye.");
-    }
-
     try {
-        const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                model: "openai/gpt-oss-120b",
-                messages: [{ role: "system", content: systemPrompt }, ...chat.messages.slice(-12)],
-                temperature: 0.8,
-                max_tokens: 1024
+                messages: [
+                    { role: "system", content: systemPrompt },
+                    ...chat.messages.slice(-12)
+                ]
             })
         });
-        const data = await response.json();
-        if (data.error) throw new Error(data.error.message);
 
-        const botReply = data.choices[0].message.content;
+        const data = await response.json();
+        if (data.error) throw new Error(data.error);
+
+        const botReply = data.reply;
         chat.messages.push({ role: "assistant", content: botReply });
         chat.updated = Date.now();
         saveStore();
@@ -241,7 +235,7 @@ function submitMessage(text) {
     if (!userMessage || sendBtn.disabled) return;
 
     const chat = currentChat() || createChat();
-    if (chat.messages.length === 0) renderChat();   // drops the welcome chips
+    if (chat.messages.length === 0) renderChat();
 
     addMessage(userMessage, 'user');
     chatInput.value = '';
@@ -277,7 +271,6 @@ function toggleSidebar() { sidebar.classList.toggle('open'); }
 
 document.addEventListener('DOMContentLoaded', () => {
     loadStore();
-    // drop leftover empty chats, then make sure one chat is active
     chats = chats.filter(c => c.messages.length > 0 || c.id === currentId);
     if (!currentChat()) createChat();
     saveStore();
